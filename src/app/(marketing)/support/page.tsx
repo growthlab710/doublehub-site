@@ -111,6 +111,44 @@ export default function SupportPage() {
         </Container>
       </Section>
 
+      {/*
+        DoubleHub の Plus（月額）の「最初の3か月 ¥720」の割引（2026-12-10〜2027-01-31 の導入オファー）の案内。
+        Ver.2.30.0 以前のアプリは割引でも「無料期間」と表示するため（Ver.2.31.0 で直した）。
+        1/31 までに始めた人の割引は 4 月末ごろまで続くので、2027 年 5 月ごろまで残す。アンカー ID `plus-discount`。
+      */}
+      <Section spacing="md" id="plus-discount">
+        <Container width="narrow">
+          <h2 className="font-display text-lg font-semibold text-text">
+            Plus の「最初の3か月」の割引について（DoubleHub）
+          </h2>
+
+          <div className="mt-6 space-y-6">
+            <div>
+              <h3 className="font-display text-base font-semibold text-text">
+                古いバージョンのアプリで「無料期間」と表示される場合
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                2026年12月10日から2027年1月31日まで、Plus（月額）をはじめてご登録の方は、最初の3か月分を ¥720 でご利用いただけます（4か月目から月額 ¥480 で自動更新）。
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                Ver.2.30.0 以前のアプリでこの割引を使って Plus を始めると、次のように「無料」と表示されることがあります。
+              </p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-text-muted">
+                <li>設定のプランの欄：「無料期間は◯月◯日まで（翌日から月額¥480）」</li>
+                <li>始めた直後の画面：「無料は◯月◯日までです」</li>
+                <li>割引が終わる5日前のお知らせ：「Plus（月額）の1ヶ月無料は、◯月◯日までです」</li>
+              </ul>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                実際には、ご購入のときに3か月分の ¥720 をお支払いいただいています。表示されている日付（割引の最後の日）と、その翌日から月額 ¥480 になることは正しい内容で、言葉だけが違っています。分かりにくい表示になってしまい、申し訳ありません。
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                アプリを最新のバージョン（Ver.2.31.0 以降）に更新すると、「最初の3か月の割引は◯月◯日まで（翌日から月額¥480）」と表示されます。お支払いの内容は、iPhone の「設定」→「Apple ID」→「サブスクリプション」や、Apple から届く領収書のメールでも確かめられます。
+              </p>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
       {/* 補足情報 */}
       <Section spacing="lg">
         <Container width="narrow">
