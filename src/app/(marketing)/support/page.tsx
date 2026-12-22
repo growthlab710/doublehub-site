@@ -20,6 +20,72 @@ export const metadata: Metadata = {
   alternates: { canonical: '/support/' },
 };
 
+/**
+ * 機種変更・バックアップの案内（`#device-transfer`）の中身。
+ * 正本は DoubleHub リポジトリの `docs/design/backup-restore-user-guide.md`。
+ * 「」の中はアプリの画面に出ている名前なので、空白も画面のとおりに書く。
+ */
+const transferChoices = [
+  {
+    situation: '「iCloud に自動で残す」をオンにしている方',
+    action:
+      '新しいiPhoneで、iCloudの写しから読み戻します。ファイルを作る必要はありません。',
+  },
+  {
+    situation: 'オンにしていない方・iCloudを使わない方',
+    action:
+      '前のiPhoneで「完全バックアップ」のファイルを書き出し、新しいiPhoneで読み戻します。前のiPhoneが手元にあるうちに書き出してください。',
+  },
+  {
+    situation: 'iPhoneを丸ごと、iCloudバックアップから復元する方',
+    action: '日記と写真も一緒に引き継がれます。上の2つはしなくてかまいません。',
+  },
+];
+
+/** どの方法で何が戻るか（○ = 戻る・– = 戻らない） */
+const restoreMatrix: {
+  item: string;
+  icloud: boolean;
+  file: boolean;
+  signIn: boolean;
+}[] = [
+  { item: '日記・写真・気分と充実度', icloud: true, file: true, signIn: false },
+  { item: '動画', icloud: true, file: true, signIn: false },
+  {
+    item: '月の一冊・ふり返り・手づくりアルバム・体験ずかん',
+    icloud: true,
+    file: true,
+    signIn: false,
+  },
+  { item: '「写真で覚える」の名前', icloud: true, file: true, signIn: false },
+  {
+    item: 'ダブルとのチャット・ダブルの理解',
+    icloud: false,
+    file: false,
+    signIn: true,
+  },
+  { item: 'ToDo・メモ・予定・辞書', icloud: false, file: false, signIn: true },
+  {
+    item: '評議会の議事録（Premiumプランの方）',
+    icloud: false,
+    file: true,
+    signIn: false,
+  },
+];
+
+const icloudRestoreSteps = [
+  '新しいiPhoneで、前のiPhoneと同じApple AccountのiCloudにサインインしておきます。',
+  'DoubleHubの設定 →「データを残す」を開き、「iCloud に自動で残す」をオンにして「はじめる」をタップします。',
+  '「iCloud の写しから読み戻す」をタップして、「読み込む」を選びます。数分かかるので、終わるまでアプリを開いたままにしてください。',
+  '日記の日数と写真の枚数を確かめて、「読み戻す」をタップします。',
+];
+
+const fileRestoreSteps = [
+  '前のiPhoneで、設定 →「データを残す」→「完全バックアップを書き出す」をタップします。',
+  'できたファイルを、新しいiPhoneの「ファイル」アプリで開ける場所に保存します。',
+  '新しいiPhoneで、設定 →「データを残す」→「バックアップファイルから読み戻す」をタップし、そのファイルを選びます。',
+];
+
 export default function SupportPage() {
   return (
     <>
@@ -53,49 +119,152 @@ export default function SupportPage() {
         アプリ内から /support#device-transfer で直接リンクするため、
         アンカー ID `device-transfer` は固定で維持する。
       */}
-      <Section spacing="md" id="device-transfer">
+      <Section spacing="md" id="device-transfer" className="scroll-mt-12">
         <Container width="narrow">
           <h2 className="font-display text-lg font-semibold text-text">
             機種変更・バックアップとデータのご案内（DoubleHub）
           </h2>
 
-          <div className="mt-6 space-y-6">
+          <p className="mt-4 text-sm leading-relaxed text-text-muted">
+            DoubleHubのデータには、端末の中に置くもの、あなた自身のiCloudに置く写し、Appleでサインインして戻るものの3種類があります。機種変更では、「日記と写真は、iCloudかファイルのどちらか一方から」「ダブルとのチャットやToDoは、サインインで」と覚えると迷いません。
+          </p>
+
+          <div className="mt-8 space-y-10">
             <div>
               <h3 className="font-display text-base font-semibold text-text">
-                日記データの保存場所
+                日記と写真は、どの方法で移すか
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-text-muted">
-                DoubleHubの日記（本文・写真・気分/充実度の記録）は、お使いの端末の中だけに保存されます。当社のサーバーには保存されません。
+              <dl className="mt-3 space-y-3">
+                {transferChoices.map((c) => (
+                  <div
+                    key={c.situation}
+                    className="rounded-xl border border-border bg-surface p-4"
+                  >
+                    <dt className="text-sm font-semibold leading-relaxed text-text">
+                      {c.situation}
+                    </dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-text-muted">
+                      {c.action}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-3 text-sm leading-relaxed text-text-muted">
+                前のiPhoneで「Appleでサインイン」を使っていた方は、どの方法でも、新しいiPhoneで同じApple Account（Apple ID）にサインインしてください。サインインしてから日記を読み戻すのがおすすめです。
               </p>
             </div>
 
             <div>
               <h3 className="font-display text-base font-semibold text-text">
-                機種変更のとき
+                何が、どの方法で戻るか
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-text-muted">
-                iPhoneのiCloudバックアップから新しい端末に復元すると、日記も一緒に引き継がれます。
+              <div className="mt-3 overflow-hidden rounded-xl border border-border bg-surface">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-divider bg-surface-2 text-xs text-text-muted">
+                      <th scope="col" className="px-3 py-3 text-left font-semibold md:px-4">
+                        戻るもの
+                      </th>
+                      <th scope="col" className="w-16 px-1 py-3 text-center font-semibold md:w-24">
+                        iCloud
+                      </th>
+                      <th scope="col" className="w-16 px-1 py-3 text-center font-semibold md:w-24">
+                        ファイル
+                      </th>
+                      <th scope="col" className="w-16 px-1 py-3 text-center font-semibold md:w-24">
+                        <span className="inline-block">サイン</span>
+                        <span className="inline-block">イン</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="[&>tr]:border-b [&>tr]:border-divider [&>tr:last-child]:border-0">
+                    {restoreMatrix.map((row) => (
+                      <tr key={row.item}>
+                        <th
+                          scope="row"
+                          className="px-3 py-3 text-left font-medium leading-relaxed text-text md:px-4"
+                        >
+                          {row.item}
+                        </th>
+                        <RestoreCell restores={row.icloud} />
+                        <RestoreCell restores={row.file} />
+                        <RestoreCell restores={row.signIn} />
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-xs leading-relaxed text-text-muted">
+                <li>
+                  iCloud =「iCloud に自動で残す」の写し、ファイル =「完全バックアップ」のファイル、サインイン = Appleでサインイン。どれも、すべてのプランで無料です。
+                </li>
+                <li>
+                  動画は、Wi-Fiのときだけ、1本200MBまでiCloudに送ります。まだ送られていなかった動画は、写真（動画の1コマ）として戻ります。ファイルに動画を入れるかどうかは、書き出すときに選べます。
+                </li>
+                <li>
+                  「写真で覚える」の切り出し画像は、はじめは入りません（iCloudは設定で、ファイルはパスワードを付けたときに選べます）。入れていないときは、読み戻したあとに、参考写真を登録し直してください。
+                </li>
+                <li>
+                  ヘルスケアから作った法則は、iCloudの写しには入りません（ファイルには入ります）。
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-display text-base font-semibold text-text">
+                iCloudの写しから読み戻す
+              </h3>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-text-muted">
+                {icloudRestoreSteps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+              <p className="mt-3 text-sm leading-relaxed text-text-muted">
+                途中で「バックアップは止まっています」と出ることがあります。前のiPhoneが写しを持っているという意味なので、「この端末で引き継ぐ」ではなく、その下の「iCloud の写しから読み戻す」をタップしてください。読み戻すと、写しは新しいiPhoneが引き継ぎ、前のiPhoneからは送らなくなります。
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-text-muted">
-                機種変更の前に「設定 → 自分の名前 → iCloud → iCloudバックアップ」がオンになっていること、直近のバックアップが作成されていることをご確認ください。
+              <p className="mt-3 text-sm leading-relaxed text-text-muted">
+                機種変更の前に、前のiPhoneの「データを残す」で、「最後に成功」の日時が新しいことと、「未送信」が残っていないことを確かめておくと安心です。iCloudの空きが足りないと送れないので、そのときはファイルをお使いください。
               </p>
             </div>
 
             <div>
               <h3 className="font-display text-base font-semibold text-text">
-                大切なご注意
+                完全バックアップのファイルから読み戻す
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-text-muted">
-                バックアップを取らずに端末を紛失・故障された場合、日記を復元する方法はありません。大切な記録を守るため、iCloudバックアップをオンにしておくことを強くおすすめします。
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-text-muted">
+                {fileRestoreSteps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+              <p className="mt-3 text-sm leading-relaxed text-text-muted">
+                ファイルにパスワードを付けたときは、読み戻すときに同じパスワードが要ります。忘れると、だれにも開けません。
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-text-muted">
+                「日記を書き出す」で作るZIPファイルは、読むためのものです。DoubleHubには戻せません。
               </p>
             </div>
 
             <div>
               <h3 className="font-display text-base font-semibold text-text">
-                アカウントで戻るデータ
+                新しいiPhoneで、もう日記を書いているとき
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-text-muted">
-                ToDo・メモ・チャット履歴・AIの記憶などは、新しい端末で同じアカウント（Appleでサインイン）にログインすると引き続きご利用いただけます。
+                「この端末を残して、足りない日だけ足す」を選んでください。同じ日の日記は、新しいiPhoneのものがそのまま残ります。「置き換える」のほうを選ぶと、新しいiPhoneにしかない日記と写真は消えて、元には戻せません。
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                iCloudとファイルの両方から読み戻す必要はありません。どちらか一方で足ります（評議会の議事録も戻したい方は、ファイルを使ってください）。
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-display text-base font-semibold text-text">
+                iPhoneを丸ごと、iCloudバックアップから復元するとき
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                iPhoneのiCloudバックアップから新しい端末に復元すると、日記と写真も一緒に引き継がれます。機種変更の前に、「設定 → 自分の名前 → iCloud → iCloudバックアップ」がオンになっていることと、直近のバックアップが作成されていることをご確認ください。
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                ダブルとのチャットやToDoは、新しいiPhoneでAppleでサインインし直すと戻ります。「写真で覚える」の参考写真は、登録し直してください。
               </p>
             </div>
 
@@ -104,7 +273,34 @@ export default function SupportPage() {
                 ゲストでご利用の方へ
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-text-muted">
-                アカウント登録をせずゲストとしてご利用の場合、端末の変更・初期化でデータを引き継ぐことができません。機種変更の前に、設定画面からAppleでサインインしてください。
+                ToDo・メモ・ダブルとの会話は、Appleでサインインすると引き継げます。機種変更の前に、前のiPhoneの設定 →「アカウント」からサインインしてください。サインインしないまま端末を変えると、これらは引き継げません。
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                日記と写真は、サインインでは移りません。設定 →「データを残す」から残してください（ゲストのまま使えます）。
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                すでに別の端末のDoubleHubで使っているApple Accountでサインインすると、そのアカウントに切り替わり、いまのゲストのToDo・メモ・会話は引き継がれません。残したいときは、まだDoubleHubで使っていないApple Accountでサインインしてください。
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-display text-base font-semibold text-text">
+                有料プランをお使いの方へ
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                新しいiPhoneで有料プランが反映されないときは、設定 →「プラン」で開く画面のいちばん下にある「購入を復元」をタップしてください。
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-display text-base font-semibold text-text">
+                日記の保存場所と、大切なご注意
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                DoubleHubの日記（本文・写真・動画・気分/充実度の記録）は、お使いの端末の中に保存されます。DoubleHubのサーバーには保存されません。「iCloud に自動で残す」をオンにしたときだけ、あなた自身のiCloudにも写しを置きます（はじめはオフです。運営者は中身を見られません）。
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                どの方法でも残していないと、端末の紛失や故障、アプリの削除のときに、日記と写真を戻す方法がありません。DoubleHubのサーバーに日記と写真は無いため、お問い合わせをいただいても復元できません。「iCloud に自動で残す」か、iPhoneのiCloudバックアップを、ふだんからオンにしておくことをおすすめします。
               </p>
             </div>
           </div>
@@ -202,5 +398,19 @@ export default function SupportPage() {
         </Container>
       </Section>
     </>
+  );
+}
+
+function RestoreCell({ restores }: { restores: boolean }) {
+  return (
+    <td className="px-1 py-3 text-center align-middle">
+      <span
+        aria-hidden
+        className={restores ? 'font-semibold text-primary' : 'text-text-faint'}
+      >
+        {restores ? '○' : '–'}
+      </span>
+      <span className="sr-only">{restores ? '戻ります' : '戻りません'}</span>
+    </td>
   );
 }
