@@ -29,16 +29,6 @@ const campaignTokens = {
   other: 'hw_xads_lp',
 } as const;
 
-// 品名検索（アプリ内の名称は「買ったものを探す」）は Plus の機能で、この日いっぱいまで Free にも開放されている。
-// 正本はアプリ側の `ItemMemoryAccess.freeAccessEndsAt`（2026-12-01 0:00 JST）。期限を変えるときはアプリと揃える。
-// TODO(2026-12-01 以降): オファー帯・探すブロック・料金表・FAQ から無料開放の文言を外す（この定数の参照箇所）
-const itemSearchFreeUntil = '2026年11月30日';
-
-// 無料プランの AI 利用は「標準は月 5 回。この日までは特別に月 10 回」（2.6.0 の表示）。
-// 正本はアプリ側の `FreeAIQuotaNotice`（2026-12-01 0:00 JST に表示が切り替わる）。
-// TODO(2026-12-01 以降): 料金カード・比較表・脚注から「特別に月 10 回」を外し、月 5 回だけにする（この定数の参照箇所）
-const aiFreeSpecialUntil = '2026年11月30日';
-
 const pageDescription =
   '広告が、ひとつも出ない iPhone の家計簿アプリ HubWallet。レシートは撮るだけで、仕分けは隙間時間にまとめて。サブスク・固定費の管理と、無料お試しの終了前・年額の更新前のお知らせにも対応しています。';
 
@@ -210,7 +200,7 @@ const faqs = [
   },
   {
     q: 'データは外部に送られますか？',
-    a: '家計データは端末に保存します。外部に送るのは、AI 機能を使うときの画像やテキスト（音声は文字にしてから送ります）、Plus でクラウド同期を有効にしたときの同期データ、サービス改善のための最小限の利用状況（金額・店名などの家計データは含みません）、アプリ内フィードバックを送ったときのその内容です。詳しくはプライバシーポリシーをご覧ください。',
+    a: '家計データは端末に保存します。外部に送るのは、おもに、AI 機能を使うときの画像やテキスト（音声は文字にしてから送ります）、Plus でクラウド同期を有効にしたときの同期データ、Plus の購入の確認に使う情報、アプリ内フィードバックを送ったときのその内容、サービス改善のための最小限の利用状況です。利用状況に、金額や店名は含みません。レシートから読み取った品の種類を図鑑で直したときは、その品名を、だれのものか分からない形で送ります。詳しくはプライバシーポリシーをご覧ください。',
   },
   {
     q: 'Android 版はありますか？',
@@ -221,8 +211,8 @@ const faqs = [
     a: '全プランで広告は一切表示しません。Free プランも同じ条件です。',
   },
   {
-    q: '品名検索（買ったものを探す）は、いつまで無料で使えますか？',
-    a: `Plus プランの機能ですが、${itemSearchFreeUntil}までは無料プランでも使えます。それ以降は Plus プランの機能になります。レシートの撮影や仕分けなど、家計簿の基本機能はその後も無料プランのまま使えます。`,
+    q: '品名検索（買ったものを探す）は、無料で使えますか？',
+    a: 'はい。無料プランでは、レシートの日付で直近 60 日の買い物を探せます。Plus プランでは、全期間を探せます。60 日より前の記録も消えず、取引の履歴からいつでも見られます。',
   },
   {
     q: 'サブスクの解約もアプリからできますか？',
@@ -307,18 +297,18 @@ export default function HubWalletPage() {
             <div className="grid gap-4 md:grid-cols-2 md:gap-x-0 md:gap-y-5 lg:grid-cols-[1fr_1fr_auto] lg:items-center">
               <div className="md:pr-6">
                 <span className="inline-flex items-center rounded-full bg-accent-product px-3 py-1 text-xs font-bold text-accent-product-fg">
-                  品名検索 無料開放中
+                  品名検索 無料でも使える
                 </span>
-                {/* 日付の途中で折り返さないよう、文節ごとに inline-block で区切る */}
+                {/* 「60 日」の途中で折り返さないよう、文節ごとに inline-block で区切る */}
                 <p className="mt-2 text-sm font-semibold leading-relaxed text-text md:mt-3 md:text-base">
-                  <span className="inline-block">有料の検索機能が、</span>
-                  <span className="inline-block">{itemSearchFreeUntil}まで</span>
-                  <span className="inline-block">無料プランでも</span>
-                  <span className="inline-block">使えます。</span>
+                  <span className="inline-block">無料プランでも、</span>
+                  <span className="inline-block">直近 60 日の</span>
+                  <span className="inline-block">買い物を</span>
+                  <span className="inline-block">品名で探せます。</span>
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-text-muted">
-                  <span className="inline-block">撮ったレシートの品目を検索。</span>
                   <span className="inline-block">前回いつ・いくらで買ったかが出ます。</span>
+                  <span className="inline-block">Plus プランなら、全期間を探せます。</span>
                 </p>
               </div>
               <div className="border-t border-divider pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0">
@@ -403,11 +393,13 @@ export default function HubWalletPage() {
 
             <figure className="mx-auto w-full max-w-xs md:col-start-1 md:row-span-2 md:row-start-1 md:max-w-none md:self-center">
               <div className="overflow-hidden rounded-3xl border border-border bg-surface-2 shadow-xl">
+                {/* 2.17.0 の画面（2026-12-12 撮影・無料プラン・架空の店名と金額）。撮影の記録は
+                    マーケティング/30.画面素材/HubWallet/2.17.0/manifest.json の search_egg_neage_20261212.png */}
                 <Image
-                  src="/images/hubwallet-item-search-202610.jpg"
-                  alt="「買ったものを探す」の検索結果 — 「醤油」で検索すると、買った日・お店・金額と、同じお店での前回との差額が並ぶ"
+                  src="/images/hubwallet-item-search-202612.jpg"
+                  alt="「買ったものを探す」の検索結果 — 「卵 10個」で検索すると、買った日・お店・金額と、同じお店での前回との差額が並ぶ"
                   width={1080}
-                  height={1399}
+                  height={1682}
                   className="h-auto w-full"
                   sizes="(min-width: 1024px) 380px, (min-width: 768px) 38vw, 320px"
                 />
@@ -427,12 +419,11 @@ export default function HubWalletPage() {
               </ul>
               <p className="mt-6 rounded-2xl border border-border bg-surface-2 px-4 py-3 text-pretty text-sm leading-relaxed text-text">
                 <span className="mr-2 inline-flex items-center rounded-full bg-accent-product px-2.5 py-0.5 text-xs font-bold text-accent-product-fg">
-                  無料開放中
+                  無料でも使える
                 </span>
-                <span className="inline-block">Plus の機能ですが、</span>
-                <strong className="inline-block font-semibold">{itemSearchFreeUntil}まで</strong>
-                <span className="inline-block">は無料プランでも</span>
-                <span className="inline-block">使えます。</span>
+                <span className="inline-block">無料プランは<strong className="font-semibold">直近 60 日</strong>、</span>
+                <span className="inline-block">Plus プランは全期間の</span>
+                <span className="inline-block">買い物を探せます。</span>
               </p>
               <div className="mt-6">
                 <AppStoreBadgeLink placement="search" />
@@ -742,7 +733,7 @@ export default function HubWalletPage() {
                 </span>
               </div>
               <p className="mt-3 text-xs text-text-muted">
-                まずは無料で。AI 機能は月 5 回まで（{aiFreeSpecialUntil}までは特別に月 10 回）お使いいただけます。
+                まずは無料で。AI 機能は月 5 回まで（使いはじめた月は 10 回）お使いいただけます。図鑑が育つと、読み取りの回数が増えます。
               </p>
               <ul className="mt-6 flex flex-col gap-3 text-sm text-text-muted">
                 <li className="flex items-start gap-2">
@@ -758,9 +749,12 @@ export default function HubWalletPage() {
                   <Check /> 予算管理は 2 カテゴリまで
                 </li>
                 <li className="flex items-start gap-2">
+                  <Check /> 品名検索（買ったものを探す）は直近 60 日
+                </li>
+                <li className="flex items-start gap-2">
                   <Check />
                   <span>
-                    AI OCR・音声・カテゴリ推定 月 5 回まで（{aiFreeSpecialUntil}までは月 10 回）
+                    AI OCR・音声・カテゴリ推定 月 5 回まで（使いはじめた月は 10 回）
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -812,7 +806,7 @@ export default function HubWalletPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check /> 品名検索（買ったものを探す）
+                  <Check /> 品名検索（買ったものを探す）を全期間で
                 </li>
                 <li className="flex items-start gap-2">
                   <Check /> サブカテゴリ追加（最大 30 件）
@@ -852,7 +846,7 @@ export default function HubWalletPage() {
                   <td className="px-4 py-3 font-medium text-text">AI OCR・音声・カテゴリ推定</td>
                   <td className="px-4 py-3 text-center text-text-muted">
                     月 5 回
-                    <span className="block text-xs text-text-faint">{aiFreeSpecialUntil}までは月 10 回</span>
+                    <span className="block text-xs text-text-faint">使いはじめた月は 10 回</span>
                   </td>
                   <td className="px-4 py-3 text-center font-semibold text-accent-product">月 500 回</td>
                 </tr>
@@ -918,15 +912,15 @@ export default function HubWalletPage() {
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-medium text-text">品名検索（買ったものを探す）</td>
-                  <td className="px-4 py-3 text-center text-text-muted">{itemSearchFreeUntil}まで</td>
-                  <td className="px-4 py-3 text-center"><PlanCheck on={true} accent /></td>
+                  <td className="px-4 py-3 text-center text-text-muted">直近 60 日</td>
+                  <td className="px-4 py-3 text-center font-semibold text-accent-product">全期間</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          {/* 脚注の文はアプリのプラン画面（2.6.0 の比較表の脚注）にそろえている */}
+          {/* 脚注の文はアプリのプラン画面（比較表の脚注）にそろえている */}
           <p className="mx-auto mt-4 max-w-4xl text-xs leading-relaxed text-text-faint">
-            ※ 無料プランの AI 利用は月 5 回です。{aiFreeSpecialUntil}までは、特別に月 10 回ご利用いただけます。バージョン 2.6.0 より前からお使いの方は、12月以降も月 10 回のままです。AI が作る面談・便りは、家計の整理を助ける一般的な情報です。
+            ※ 無料プランの AI 利用は月 5 回です。使いはじめた月は、月 10 回ご利用いただけます。図鑑が育つと「道のり」の旗に着き、読み取りの回数が増えます。バージョン 2.6.0 より前からお使いの方は、引き続き月 10 回ご利用いただけます。AI が作る面談・便りは、家計の整理を助ける一般的な情報です。
           </p>
 
         </Container>
