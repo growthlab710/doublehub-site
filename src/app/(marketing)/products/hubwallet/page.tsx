@@ -51,7 +51,8 @@ export const metadata: Metadata = {
 };
 
 // 2.6.0 の画面（2026-10-01 撮影・架空の店名とサンプルの金額）。撮影の記録は
-// マーケティング/30.画面素材/HubWallet/2.6.0/manifest.json。Plus の画面はキャプションに「Plus」と書く
+// マーケティング/30.画面素材/HubWallet/2.6.0/manifest.json。Plus の画面はキャプションに「Plus」と書く。
+// ホームの写真は、11/30 で終わった「試験公開中」の帯があるカードから下を、画面の地の色で埋めてある（撮り直すときに全体の画面へ戻す）
 const screenshots = [
   {
     src: '/images/hubwallet-recurring-202610.jpg',
@@ -59,7 +60,7 @@ const screenshots = [
     caption: '固定費・サブスク — 次の予定と、お試しの終了日がひと目で',
   },
   {
-    src: '/images/hubwallet-home-202610.jpg',
+    src: '/images/hubwallet-home-top-202612.jpg',
     alt: 'HubWallet のホーム — 今月の支出・予算の残り・残り日数・1日あたりの目安と、未整理の件数',
     caption: 'ホーム — 今月の予算の残りと、1日あたりの目安',
   },
@@ -338,12 +339,13 @@ export default function HubWalletPage() {
           </aside>
 
           <div className="relative mx-auto w-full max-w-md md:col-start-2 md:row-start-1">
-            <div className="relative aspect-[9/19] overflow-hidden rounded-3xl border border-border bg-surface-2 shadow-xl">
+            {/* 写真の上の 1227px（「未整理」のカードまで）だけを見せる。下は地の色で埋めた所 */}
+            <div className="relative aspect-[1080/1227] overflow-hidden rounded-3xl border border-border bg-surface-2 shadow-xl">
               <Image
-                src="/images/hubwallet-home-202610.jpg"
+                src="/images/hubwallet-home-top-202612.jpg"
                 alt="HubWallet のホーム画面 — 今月の支出・予算の残り・1日あたりの目安と、未整理のレシート"
                 fill
-                className="object-contain"
+                className="object-cover object-top"
                 sizes="(min-width: 768px) 360px, 80vw"
                 priority
               />
@@ -431,12 +433,13 @@ export default function HubWalletPage() {
             </div>
           </article>
 
-          {/* 約 8.5 秒の紹介動画（2.6.0 の画面・2026-10-01 収録。未整理 → まとめて仕分け → ホーム） */}
+          {/* 約 6 秒の紹介動画（2.6.0 の画面・2026-10-01 収録。未整理 → まとめて仕分け → 整理しました）。
+              最後のホームの場面は、終わった「試験公開中」の帯が写っていたので切った */}
           <figure className="mx-auto mt-10 max-w-sm">
             <div className="relative aspect-[9/19] overflow-hidden rounded-3xl border border-border bg-surface-2 shadow-xl">
               <video
                 className="absolute inset-0 h-full w-full object-cover"
-                src="/videos/hubwallet-product-intro-202610.mp4"
+                src="/videos/hubwallet-product-intro-202612.mp4"
                 poster="/images/hubwallet-intro-poster-202610.jpg"
                 autoPlay
                 muted
