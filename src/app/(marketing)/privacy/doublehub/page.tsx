@@ -164,7 +164,7 @@ import { PrivacyLayout } from '../_components/PrivacyLayout';
  *   端末の外へ新しく送るデータと送り先は増やしていない（地名は送らなくした）。前からの書き漏れ〈案内と体験ずかんの記録の Keychain・
  *   チャットへ渡す天気予報〉も一緒に直した。設計 discount-paths-2-34-0-design.md 11 節・icloud-backup-design.md 16.7 節
  *   （DoubleHub リポジトリ）。
- * 2026-12-25: Ver.2.38.0 の提出に先立ち、月の一冊（写真ごとの ♡・週の主役に選んだ写真）とダブルからの話しかけの見直しについて、
+ * 2026-12-24: Ver.2.38.0 の提出に先立ち、月の一冊（写真ごとの ♡・週の主役に選んだ写真）とダブルからの話しかけの見直しについて、
  *   第 1 項（写真ごとの ♡ の数・主役に選んだ写真・話の種類ごとの最後に出した日などの端末内の保存）と第 4 項（話しかけのきっかけの
  *   区分 5 つ・本棚の入口の言い方）を追記した。計測の種類・外部 AI の送り先と送る中身（第 3 項）は変えていない。
  */
@@ -180,7 +180,7 @@ export default function DoubleHubPrivacyPage() {
     <PrivacyLayout
       title="DoubleHub プライバシーポリシー"
       productLabel="DoubleHub"
-      lastUpdated="2026-12-25"
+      lastUpdated="2026-12-24"
     >
       <p>
         GrowthLab（以下「当方」）は、DoubleHub（以下「本アプリ」）で取り扱う情報について、以下のとおり定めます。
