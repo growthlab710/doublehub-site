@@ -812,9 +812,6 @@ export default function HubWalletPage() {
                   <Check /> 品名検索（買ったものを探す）を全期間で
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check /> サブカテゴリ追加（最大 30 件）
-                </li>
-                <li className="flex items-start gap-2">
                   <Check /> 親カテゴリ別レポート
                 </li>
                 <li className="flex items-start gap-2">
@@ -862,11 +859,6 @@ export default function HubWalletPage() {
                   <td className="px-4 py-3 font-medium text-text">予算管理</td>
                   <td className="px-4 py-3 text-center text-text-muted">2 カテゴリ</td>
                   <td className="px-4 py-3 text-center font-semibold text-accent-product">無制限</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-medium text-text">サブカテゴリ追加</td>
-                  <td className="px-4 py-3 text-center text-text-faint">—</td>
-                  <td className="px-4 py-3 text-center font-semibold text-accent-product">30 件</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-medium text-text">定期支出</td>
