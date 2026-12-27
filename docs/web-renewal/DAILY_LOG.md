@@ -6893,3 +6893,20 @@ DoubleHub 第 4 項「利用状況データの収集について」は送信す�
 ### 残り
 
 - 食事の節の動画とポスター（`trainnote-meal-estimate-202610.mp4`・`trainnote-meal-result-202610.jpg`）は 4.2.0 のころの見た目のまま。次に撮り直すときに差し替える
+
+## 2026-12-27 (JST) — サポートページ: アカウント削除のあとに「Appleでサインイン」の一覧から DoubleHub を外す案内を足す
+
+### 変更
+
+- `src/app/(marketing)/support/page.tsx`: DoubleHub の節を 1 つ足した（アンカー ID `apple-signin`。割引の案内と「よくお寄せいただく確認事項」のあいだ）
+  - iPhone の「設定」→ いちばん上のお名前 →「Appleでサインイン」→「DoubleHub」→「削除」。Apple の公式の案内（support.apple.com/ja-jp/102571・2026-09-23 版）に合わせた
+- 理由: DoubleHub のサーバーが Apple との結びつきを切れるのは、2026-12-25 以降に Apple でサインインした人だけ。それより前の人がアカウントを削除すると、iPhone の一覧に名前が残る
+
+### 検証
+
+- `pnpm typecheck`・`pnpm build` 成功。手元で開いて、スマホの幅（375px）で崩れないことを見た
+
+### 公開
+
+- 利用者の承認（2026-12-27「公開して」。文はそのまま見せた）のあと、ブランチ `feature/update-support-apple-signin` を `main` に `--no-ff` でマージして `git push`（9:20・merge `aaaa2d4`）
+- 公開ページに新しい文が出て、ほかの節が残っていることを確かめた
