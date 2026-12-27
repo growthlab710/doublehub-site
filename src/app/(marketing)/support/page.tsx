@@ -345,6 +345,55 @@ export default function SupportPage() {
         </Container>
       </Section>
 
+      {/*
+        アカウントを削除した人の、iPhone の「Appleでサインイン」の一覧から DoubleHub を外す案内（2026-12-27）。
+        サーバーが Apple との結びつきを切れるのは、2026-12-25 以降に Apple でサインインした人だけなので、それより前の人の一覧には名前が残る。
+        手順は Apple の公式の案内（support.apple.com/ja-jp/102571）に合わせる。アンカー ID `apple-signin`。
+      */}
+      <Section spacing="md" id="apple-signin" className="scroll-mt-12">
+        <Container width="narrow">
+          <h2 className="font-display text-lg font-semibold text-text">
+            アカウントを削除したあとの「Appleでサインイン」について（DoubleHub）
+          </h2>
+
+          <div className="mt-6 space-y-6">
+            <div>
+              <h3 className="font-display text-base font-semibold text-text">
+                一覧にDoubleHubの名前が残っている場合
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                「Appleでサインイン」を使っていた方がDoubleHubのアカウントを削除したあと、iPhoneの「Appleでサインイン」の一覧に、DoubleHubの名前が残っていることがあります。この一覧はAppleの側の記録で、名前が残っていても、DoubleHubのアカウントの削除には影響しません。
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                気になる場合は、次の手順でご自身で外せます。
+              </p>
+              <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-text-muted">
+                <li>iPhoneの「設定」を開き、いちばん上のお名前をタップします。</li>
+                <li>「Appleでサインイン」をタップします。</li>
+                <li>
+                  一覧から「DoubleHub」を選び、「削除」をタップして、画面の案内に沿って進めます。
+                </li>
+              </ol>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                見当たらないときや、iPhone以外で外すときは、
+                <a
+                  href="https://support.apple.com/ja-jp/102571"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline-offset-4 hover:underline"
+                >
+                  Appleの案内
+                </a>
+                をご覧ください。
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                いまDoubleHubをお使いの方は、外す必要はありません。外すと、サインインし直しが必要になることがあります。
+              </p>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
       {/* 補足情報 */}
       <Section spacing="lg">
         <Container width="narrow">
